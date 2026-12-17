@@ -28,15 +28,15 @@ const SECRETARIAS=[
 const VINCULOS=['ESTATUTÁRIO','CLT','CONTRATO TEMPORÁRIO'];
 const ESTADOS=['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Separado(a)','Viúvo(a)'];
 const FIELDS=[['nome','Nome completo'],['identidade','Identidade (RG)'],['emissor','Órgão emissor'],['cpf','CPF'],['titulo','Título de eleitor'],['zona','Zona eleitoral'],['secao','Seção eleitoral'],['nascimento','Data de nascimento'],['funcao','Função / cargo'],['secretaria','Secretaria / órgão de lotação'],['setor','Setor / unidade de lotação'],['vinculo','Vínculo empregatício'],['admissao','Data de admissão'],['estadocivil','Estado civil'],['conjuge','Cônjuge'],['endereco','Endereço'],['numero','Número'],['bairro','Bairro'],['telefone','Telefone / WhatsApp'],['email','E-mail'],['datadoc','Data do documento']];
-const MANDATORY=FIELDS.map(x=>x[0]);
+const MANDATORY=FIELDS.map(x=>x[0]).filter(k=>k!=='email');
 function digits(v){return String(v||'').replace(/\D/g,'');}
 function cpfValido(v){const s=digits(v);if(s.length!==11||/^(\d)\1{10}$/.test(s))return false;for(let n=9;n<=10;n++){let sum=0;for(let i=0;i<n;i++)sum+=Number(s[i])*(n+1-i);let d=(sum*10)%11;if(d===10)d=0;if(d!==Number(s[n]))return false;}return true;}
 function dataValida(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const [y,m,d]=s.split('-').map(Number),dt=new Date(Date.UTC(y,m-1,d));return y>=1900&&dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;}
 function hoje(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function formatDate(v){return v.split('-').reverse().join('/');}
 function validar(raw,today=hoje()){
- const d={};for(const k of MANDATORY)d[k]=String(raw[k]||'').trim().replace(/\s+/g,' ');
- const erros={};for(const [k,label] of FIELDS)if(!d[k])erros[k]='Preencha '+label.toLowerCase()+'.';
+ const d={};for(const [k] of FIELDS)d[k]=String(raw[k]||'').trim().replace(/\s+/g,' ');
+ const erros={};for(const [k,label] of FIELDS)if(MANDATORY.includes(k)&&!d[k])erros[k]='Preencha '+label.toLowerCase()+'.';
  if(d.nome&&d.nome.split(' ').length<2)erros.nome='Informe o nome completo.';
  if(d.cpf&&!cpfValido(d.cpf))erros.cpf='CPF inválido. Confira os 11 dígitos.';
  if(d.titulo&&!/^\d{12}$/.test(digits(d.titulo)))erros.titulo='Informe os 12 dígitos do título de eleitor.';
