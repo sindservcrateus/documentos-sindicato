@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ac0000"><meta name="referrer" content="no-referrer"><title>Cadastro de associados | Sindicato dos Servidores de Crateús</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="vendor/pdf-lib.min.js"></script><script defer src="template.js"></script><script defer src="form-core.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="brand"><img src="logo-sindicato.webp" alt="Logo do Sindicato dos Servidores Públicos Municipais de Crateús" width="68" height="68"><div><strong>Sindicato dos Servidores<br>Públicos Municipais de Crateús</strong><span>Central de documentos</span></div></div><span class="badge">MODELO OFICIAL</span></header>
+<main><div class="intro"><p class="eyebrow">CADASTRO DE ASSOCIADOS</p><h1>Preencha. Confira.<br><span>Seu documento está pronto.</span></h1><p>Informe seus dados para preencher o cadastro e a autorização de desconto em folha. Ao terminar, salve o PDF ou imprima para assinar.</p></div>
+<div class="layout"><form id="cadastro" novalidate><div class="required-note">Todos os campos são obrigatórios. Assinatura e visto serão feitos no documento.</div><div id="errors" class="errors" role="alert" tabindex="-1" hidden></div>
+<section class="card" id="pessoais"><div class="section-heading"><span class="section-icon" aria-hidden="true">01</span><div><h2>Identificação pessoal</h2><p>Preencha como consta nos seus documentos.</p></div></div><div class="grid">
+<label class="full">Nome completo <input id="nome" name="nome" autocomplete="name" required maxlength="100" placeholder="Nome completo do servidor"></label>
+<label>Identidade (RG) <input id="identidade" name="identidade" required maxlength="25" placeholder="Número do documento"></label>
+<label>Órgão emissor <input id="emissor" name="emissor" required maxlength="18" placeholder="Ex.: SSP/CE"></label>
+<label>CPF <input id="cpf" name="cpf" required inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></label>
+<label>Data de nascimento <input id="nascimento" name="nascimento" type="date" required autocomplete="bday" min="1900-01-01"></label>
+<label>Título de eleitor <input id="titulo" name="titulo" required inputmode="numeric" maxlength="12" placeholder="12 dígitos"></label>
+<div class="grid nested"><label>Zona <input id="zona" name="zona" required inputmode="numeric" maxlength="3" placeholder="000"></label><label>Seção <input id="secao" name="secao" required inputmode="numeric" maxlength="4" placeholder="0000"></label></div>
+<label>Estado civil <select id="estadocivil" name="estadocivil" required><option value="">Selecione</option></select></label>
+<div class="spouse"><label>Cônjuge / companheiro(a) <input id="conjuge" name="conjuge" required maxlength="100" placeholder="Nome completo"></label><label class="checkline"><input id="semconjuge" type="checkbox"> Não se aplica</label></div>
+</div></section>
+<section class="card" id="funcionais"><div class="section-heading"><span class="section-icon" aria-hidden="true">02</span><div><h2>Dados funcionais</h2><p>Informe seu vínculo e local de trabalho.</p></div></div><div class="grid">
+<label class="full">Secretaria / órgão de lotação <select id="secretaria" name="secretaria" required><option value="">Selecione a secretaria ou órgão</option></select></label>
+<label>Função / cargo <input id="funcao" name="funcao" required maxlength="80" placeholder="Ex.: Técnico de enfermagem"></label>
+<label>Setor / unidade de lotação <input id="setor" name="setor" required maxlength="80" placeholder="Ex.: UAPS Maratoan"></label>
+<label>Vínculo empregatício <select id="vinculo" name="vinculo" required><option value="">Selecione</option></select></label>
+<label>Data de admissão <input id="admissao" name="admissao" type="date" required min="1900-01-01"></label>
+</div></section>
+<section class="card" id="contato"><div class="section-heading"><span class="section-icon" aria-hidden="true">03</span><div><h2>Endereço e contato</h2><p>Dados para identificação e contato da entidade.</p></div></div><div class="grid">
+<label class="full">Endereço <input id="endereco" name="endereco" required autocomplete="address-line1" maxlength="100" placeholder="Rua, avenida, localidade ou sítio"></label>
+<label>Número <input id="numero" name="numero" required maxlength="12" placeholder="Número ou S/N"></label>
+<label>Bairro <input id="bairro" name="bairro" required maxlength="60" placeholder="Bairro ou zona rural"></label>
+<label>Telefone / WhatsApp <input id="telefone" name="telefone" required type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="(88) 99999-9999"></label>
+<label>E-mail <input id="email" name="email" required type="email" autocomplete="email" maxlength="100" placeholder="voce@exemplo.com"></label>
+</div></section>
+<section class="card final-card"><div class="section-heading"><span class="section-icon" aria-hidden="true">04</span><div><h2>Conferência e documento</h2><p>O texto abaixo é o mesmo do modelo oficial.</p></div></div>
+<blockquote>Eu autorizo o Setor Pessoal da Prefeitura Municipal a efetuar em meus vencimentos, o desconto a título de Contribuição Sindical Mensal, o valor de 1% (um por cento) em favor do SINDICATO DOS SERVIDORES PÚBLICOS MUNICIPAIS DE CRATEÚS.</blockquote>
+<label class="date-document">Data do documento <input id="datadoc" name="datadoc" required type="date" min="1900-01-01"></label>
+<label class="checkline reviewcheck"><input id="conferido" type="checkbox" required><span>Conferi os dados e li o texto da autorização que será preenchida no PDF.</span></label>
+<button type="submit" id="gerar" class="primary">SALVAR/IMPRIMIR DOCUMENTO</button><p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="result" class="result" hidden><h3>Documento preenchido</h3><p>Salve o PDF para assinar eletronicamente em um serviço de sua escolha, ou imprima, assine e entregue na sede do sindicato.</p><div class="actions"><a id="download" class="primary" download>Baixar PDF preenchido</a><a id="openpdf" class="secondary" target="_blank" rel="noopener">Abrir PDF para imprimir</a></div><small>O preenchimento, sozinho, não conclui a filiação nem substitui a assinatura. Após assinar, envie o PDF na conversa com o sindicato ou entregue o original na sede.</small></div>
+<button id="limpar" class="clear" type="button">Limpar formulário</button></section></form>
+<aside><div class="summary"><span class="doc-mark" aria-hidden="true">PDF</span><h2>Um formulário.<br>O documento oficial.</h2><p>Cadastro de associados e autorização de desconto em uma folha A4.</p><button id="vermodelo" type="button" class="secondary">Ver modelo em branco</button><div class="progress-label"><span>Campos preenchidos</span><b id="progressCount">0 de 21</b></div><progress id="progress" max="21" value="0">0%</progress><ul><li>Não é preciso estar na base de sócios.</li><li>Vínculo e secretaria em menus.</li><li>Documento pronto para assinatura.</li></ul><p class="privacy">Seus dados são processados neste navegador. Este formulário não os envia à base do sindicato nem salva um cadastro online.</p></div></aside></div></main>
+<footer><strong>Sindicato dos Servidores de Crateús</strong><span>Rua Artur Pereira dos Santos, 994 · Venâncios · Crateús/CE</span><span>Cadastro e autorização · versão 1.0</span></footer></body></html>
